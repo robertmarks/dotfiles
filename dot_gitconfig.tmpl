@@ -10,36 +10,56 @@
 	required = true
 	clean = git-lfs clean -- %f
 [alias]
+	excludesfile = /Users/rob/.gitignore_global
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[alias]
 	bdd = branch -D
+	br = branch -r
 	ca = commit --amend
 	cad = commit --amend --date=now
 	co = checkout
 	cb = checkout -b
 	au = add -u
 	ac = !git add -A && git commit -m
+	act = !git add -A && git commit -m "commit"
+	actp = !git add -A && git commit -m "commit" && git push
+	actpf = !git add -A && git commit -m "commit" && git push --force
 	cim = commit -m
 	lb = git checkout -
-	lr = !git checkout develop && git pull origin && git checkout - && git rebase develop
+	# Push Commands
+	p = push
 	pf = push --force
 	pn = push --no-verify
 	pfn = push --force --no-verify
+	up = !git push --no-verify -u origin HEAD
+	# Stash & Status
 	st = status
+	stb = status -sb
 	sl = stash list
 	sts = stash
 	sp = stash pop
+	# Rebase Commands
+	lr = !git checkout develop && git pull origin && git checkout - && git rebase develop
+	lrm = !git checkout master && git pull origin && git checkout - && git rebase master
+	lrmain = !git checkout main && git pull origin && git checkout - && git rebase main
 	rd = rebase develop
 	rc = rebase --continue
 	ra = rebase --abort
 	rs = rebase --skip
 	rhh = reset --hard HEAD
 	rpo = remote prune origin
+	# Chained Branch Comamnds
 	develop = !git checkout develop && git pull origin
 	last = !git checkout develop && git pull origin && git checkout -
-	lastrebase = !git checkout develop && git pull origin && git checkout - && git rebase develop
 	main = !git checkout main && git pull origin
+	master = !git checkout master && git pull origin
 	previous = checkout -
-	upstream = !git push --no-verify -u origin HEAD
-	up = !git push --no-verify -u origin HEAD
+	# Log Outputs
+	logpretty = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 [push]
 	default = simple
 [init]
