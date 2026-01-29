@@ -1,0 +1,16 @@
+azcopy
+azure-cli
+azure-functions-core-tools@4
+dependency-check
+docker
+git
+go
+jq
+openssl@1.1
+pkgconf
+powershell
+pyenv
+python@3.10
+terraform-docs
+tfenv
+tree
